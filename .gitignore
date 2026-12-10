@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# SQLite database files (created automatically on startup)
+database/*.db
+database/*.db-wal
+database/*.db-shm
+
+# Environment & OS files
+.env
+.DS_Store
+Thumbs.db

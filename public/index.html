@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickNote — Personal Notes Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div>
+        <h1>QuickNote</h1>
+        <p class="subtitle">Capture, organize, and search your notes</p>
+      </div>
+      <div class="search-wrapper">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search notes by title or content..."
+          aria-label="Search notes"
+        />
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Status / Feedback Banner -->
+    <div id="status-banner" class="status-banner hidden" role="alert"></div>
+
+    <!-- Note Form Section -->
+    <section class="card form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Create a New Note</h2>
+      <form id="note-form" novalidate>
+        <input type="hidden" id="note-id" />
+
+        <div class="form-group">
+          <label for="note-title">Title</label>
+          <input
+            type="text"
+            id="note-title"
+            name="title"
+            placeholder="Enter note title..."
+            maxlength="120"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="note-content">Description</label>
+          <textarea
+            id="note-content"
+            name="content"
+            rows="4"
+            placeholder="Write your note here..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary">
+            Save Note
+          </button>
+          <button type="button" id="cancel-btn" class="btn btn-secondary hidden">
+            Cancel Edit
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Notes List Section -->
+    <section class="notes-section" aria-labelledby="notes-heading">
+      <div class="notes-header">
+        <h2 id="notes-heading">Saved Notes</h2>
+        <span id="notes-count" class="notes-count">0 notes</span>
+      </div>
+
+      <!-- Loading Indicator -->
+      <div id="loading-indicator" class="loading hidden">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Loading notes...</span>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="empty-state hidden">
+        <p>No notes found. Create your first note above to get started!</p>
+      </div>
+
+      <!-- Notes Grid -->
+      <div id="notes-grid" class="notes-grid"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
