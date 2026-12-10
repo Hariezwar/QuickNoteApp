@@ -1,12 +1,6 @@
-# Dependencies
-node_modules/
-
-# SQLite database files (created automatically on startup)
-database/*.db
-database/*.db-wal
-database/*.db-shm
-
-# Environment & OS files
+.venv/
+__pycache__/
+*.db
+*.sqlite3
 .env
-.DS_Store
-Thumbs.db
+.*_check_marker
