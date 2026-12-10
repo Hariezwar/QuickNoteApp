@@ -38,10 +38,18 @@ def home():
 
 @app.get("/notes")
 def list_notes():
+    search = request.args.get("search", "").strip()
     with closing(get_db()) as conn:
-        rows = conn.execute(
-            "SELECT id, text, created_at FROM notes ORDER BY created_at DESC, id DESC"
-        ).fetchall()
+        if search:
+            pattern = f"%{search}%"
+            rows = conn.execute(
+                "SELECT id, text, created_at FROM notes WHERE text LIKE ? ORDER BY created_at DESC, id DESC",
+                (pattern,),
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT id, text, created_at FROM notes ORDER BY created_at DESC, id DESC"
+            ).fetchall()
     return jsonify([dict(row) for row in rows]), 200
 
 
@@ -70,6 +78,42 @@ def add_note():
         ).fetchone()
 
     return jsonify(dict(row)), 201
+
+
+@app.put("/notes/<int:note_id>")
+def update_note(note_id):
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": 'Send JSON like {"text": "..."}'}), 400
+
+    raw_text = data.get("text")
+    if not isinstance(raw_text, str) or not raw_text.strip():
+        return jsonify({"error": "Write something before saving."}), 400
+
+    text = raw_text.strip()
+    if len(text) > MAX_LENGTH:
+        return jsonify({"error": f"Notes can be at most {MAX_LENGTH} characters."}), 400
+
+    with closing(get_db()) as conn, conn:
+        cursor = conn.execute("UPDATE notes SET text = ? WHERE id = ?", (text, note_id))
+        if cursor.rowcount == 0:
+            return jsonify({"error": "Note not found."}), 404
+        row = conn.execute(
+            "SELECT id, text, created_at FROM notes WHERE id = ?",
+            (note_id,),
+        ).fetchone()
+
+    return jsonify(dict(row)), 200
+
+
+@app.delete("/notes/<int:note_id>")
+def delete_note(note_id):
+    with closing(get_db()) as conn, conn:
+        cursor = conn.execute("DELETE FROM notes WHERE id = ?", (note_id,))
+        if cursor.rowcount == 0:
+            return jsonify({"error": "Note not found."}), 404
+
+    return jsonify({"message": "Note deleted."}), 200
 
 
 init_db()
