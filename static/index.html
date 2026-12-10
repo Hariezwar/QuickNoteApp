@@ -3,21 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuickNote — Personal Notes Dashboard</title>
+  <title>QuickNote — Your Thoughts, Beautifully Organized</title>
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
   <header class="app-header">
     <div class="container header-content">
-      <div>
-        <h1>QuickNote</h1>
-        <p class="subtitle">Capture, search, and manage your notes</p>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </div>
+        <span class="brand-name">QuickNote</span>
       </div>
+
       <div class="search-wrapper">
+        <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
         <input
           type="search"
           id="search-input"
-          placeholder="Search notes..."
+          placeholder="Search your notes..."
           aria-label="Search notes"
         />
       </div>
@@ -25,32 +35,56 @@
   </header>
 
   <main class="container main-layout">
+    <!-- Welcome Hero Section -->
+    <section class="welcome-section" aria-label="Welcome">
+      <span class="welcome-badge">Personal Digital Notebook</span>
+      <h1>Your Thoughts, Beautifully Organized.</h1>
+      <p class="welcome-description">
+        Capture your ideas, save important reminders, and organize your thoughts effortlessly — all in one simple digital notebook.
+      </p>
+      <p class="welcome-intro">
+        Welcome to QuickNote! Your personal space to write, remember, and organize what matters.
+      </p>
+    </section>
+
+    <!-- Status / Notification Banner -->
     <div id="message" class="status-banner hidden" role="alert"></div>
 
+    <!-- Note Creation Form -->
     <section class="card form-section" aria-labelledby="form-heading">
-      <h2 id="form-heading">Create a New Note</h2>
+      <div class="section-title-row">
+        <h2 id="form-heading">Create a New Note</h2>
+      </div>
       <form id="note-form" novalidate>
         <input type="hidden" id="note-id" />
         <div class="form-group">
           <div class="label-row">
-            <label for="note-text">Note</label>
+            <label for="note-text">Note Content</label>
             <span id="char-count" class="char-count">0 / 1000</span>
           </div>
           <textarea
             id="note-text"
             rows="4"
             maxlength="1000"
-            placeholder="Write your note here..."
+            placeholder="Write a thought, reminder, or idea..."
             required
           ></textarea>
         </div>
         <div class="form-actions">
-          <button type="submit" id="save" class="btn btn-primary">Save Note</button>
+          <button type="submit" id="save" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span>Save Note</span>
+          </button>
           <button type="button" id="cancel-btn" class="btn btn-secondary hidden">Cancel Edit</button>
         </div>
       </form>
     </section>
 
+    <!-- Saved Notes Section -->
     <section class="notes-section" aria-labelledby="notes-heading">
       <div class="notes-header">
         <h2 id="notes-heading">Saved Notes</h2>
@@ -63,7 +97,16 @@
       </div>
 
       <div id="empty" class="empty-state hidden">
-        <p>No notes found. Write your first note above to get started!</p>
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+        </div>
+        <h3>No notes yet</h3>
+        <p>Write your first note above to start building your digital notebook.</p>
       </div>
 
       <ul id="notes" class="notes-grid"></ul>
