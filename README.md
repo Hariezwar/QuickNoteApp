@@ -8,6 +8,25 @@ QuickNote allows users to write, save, view, search, edit, and delete personal n
 
 ---
 
+## 🌐 Live Application
+
+<p align="center">
+  <a href="https://quicknoteapp-7mi2.onrender.com">
+    <img src="https://img.shields.io/badge/🚀_EXPLORE_QUICKNOTE-Live_Demo-6C4CE8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Explore QuickNote Live Demo"/>
+  </a>
+</p>
+
+<p align="center">
+  <b>✨ Your Thoughts, Beautifully Organized.</b><br/>
+  Experience QuickNote live and discover a simpler way to capture, manage, and organize your everyday ideas.
+</p>
+
+<p align="center">
+  🔗 **Live Website:** <a href="https://quicknoteapp-7mi2.onrender.com">QuickNote – Open Application</a>
+</p>
+
+---
+
 ## 📌 1. Project Overview
 
 QuickNote is a lightweight digital notebook designed to help users capture and manage their everyday thoughts, ideas, and reminders.
@@ -248,35 +267,45 @@ python check_notes.py --after-restart
 
 ## 📸 11. Application Screenshots
 
+### Screenshot 1 – Application Homepage
 
-**Screenshot 1 – Application Homepage**
+Displays the QuickNote homepage with its attractive interface, welcome section, search bar, and note creation area.
 
-<img width="1920" height="1080" alt="Screenshot 2026-12-12 115704" src="https://github.com/user-attachments/assets/29a92df7-8ed0-48b3-9b1c-0d2be1fda20d" />
-
----
-
-**Screenshot 2 – Saving a Note**
-
-<img width="1920" height="1080" alt="Screenshot 2026-12-12 115752" src="https://github.com/user-attachments/assets/a6e996e3-c105-4f05-8f03-f4a9fbd17cdf" />
+<img width="100%" alt="QuickNote Application Homepage" src="https://github.com/user-attachments/assets/29a92df7-8ed0-48b3-9b1c-0d2be1fda20d" />
 
 ---
 
-**Screenshot 3 – Edit Existing Note**
+### Screenshot 2 – Saving a Note
 
-<img width="1920" height="1080" alt="Screenshot 2026-12-12 115856" src="https://github.com/user-attachments/assets/cb2c311d-0070-41d2-94eb-9969fb3abca9" />
+Demonstrates entering a note and successfully saving it to the application.
 
----
-
-**Screenshot 4 – Updating Note**
-
-<img width="1920" height="1080" alt="Screenshot 2026-12-12 115914" src="https://github.com/user-attachments/assets/ac073196-a9b3-4abb-984d-0722eedaa66b" />
+<img width="100%" alt="QuickNote Saving a Note" src="https://github.com/user-attachments/assets/a6e996e3-c105-4f05-8f03-f4a9fbd17cdf" />
 
 ---
 
-**Screenshot 5 – Deleting Note**
+### Screenshot 3 – Editing an Existing Note
 
-<img width="1920" height="1080" alt="Screenshot 2026-12-12 115936" src="https://github.com/user-attachments/assets/e218ebc9-9247-45d6-a49c-868ed0e113e5" />
+Shows the editing interface where users can modify previously saved notes.
 
+<img width="100%" alt="QuickNote Edit Note" src="https://github.com/user-attachments/assets/cb2c311d-0070-41d2-94eb-9969fb3abca9" />
+
+---
+
+### Screenshot 4 – Updating a Note
+
+Demonstrates successfully updating an existing note and displaying the updated content.
+
+<img width="100%" alt="QuickNote Updated Note" src="https://github.com/user-attachments/assets/ac073196-a9b3-4abb-984d-0722eedaa66b" />
+
+---
+
+### Screenshot 5 – Deleting a Note
+
+Displays the successful deletion of a selected note from the saved notes section.
+
+<img width="100%" alt="QuickNote Delete Note" src="https://github.com/user-attachments/assets/e218ebc9-9247-45d6-a49c-868ed0e113e5" />
+
+---
 
 ## 🚀 12. Future Enhancements
 
@@ -309,6 +338,14 @@ The project fulfills the core objectives of the VirtualWorks Full Stack Developm
 
 ---
 
-**Developed with dedication as part of the VirtualWorks Full Stack Development Internship.**
+<p align="center">
+  <b>Developed with dedication as part of the VirtualWorks Full Stack Development Internship.</b>
+</p>
 
-*QuickNote – Your thoughts, always within reach.*
+<p align="center">
+  ✨ <b>QuickNote – Your thoughts, always within reach.</b> ✨
+</p>
+
+<p align="center">
+  <a href="https://quicknoteapp-7mi2.onrender.com">🚀 Visit QuickNote Live Application</a>
+</p>
