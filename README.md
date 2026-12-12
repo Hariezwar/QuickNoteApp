@@ -1,107 +1,307 @@
-# QuickNoteApp
+# 📝 QuickNote – Your Personal Digital Notebook
 
-A simple, modern, responsive full-stack note-taking web application built with **Node.js**, **Express.js**, **SQLite (`better-sqlite3`)**, and **Vanilla HTML/CSS/JavaScript** for the VirtualWorks internship.
+### Capture Your Thoughts. Save Your Ideas. Never Forget a Thing.
 
-## Features
+A simple, elegant, and responsive web-based note-taking application developed as part of the **VirtualWorks Full Stack Development Internship – Task 1**.
 
-- Create, view, edit, and delete notes on a single dashboard page
-- Permanent local storage in SQLite (`database/quicknotes.db`)
-- Live search by note title or description
-- Created and updated timestamps on every note
-- Client-side and server-side input validation (prevents empty notes)
-- Loading indicator, empty-state message, and success/error feedback banners
-- Responsive layout for desktop and mobile screens
+QuickNote allows users to write, save, view, search, edit, and delete personal notes through a single-page interface. It uses **Python Flask** for backend processing and **SQLite** for permanent database storage.
 
-## Technologies Used
+---
 
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript (Fetch API)
-- **Backend:** Node.js, Express.js
-- **Database:** SQLite with `better-sqlite3`
-- **Dev Tooling:** `nodemon`
+## 📌 1. Project Overview
 
-## Project Folder Structure
+QuickNote is a lightweight digital notebook designed to help users capture and manage their everyday thoughts, ideas, and reminders.
+
+Users can enter a note, save it to the database, and instantly view their saved notes without refreshing the webpage.
+
+The application demonstrates the integration of frontend technologies with a Python backend, REST API communication, and SQLite database management.
+
+## 🎯 2. Project Objectives
+
+- Develop a simple, user-friendly, one-page note-taking application.
+- Implement a Python backend using Flask.
+- Store notes permanently using an SQLite database.
+- Create API routes to save and retrieve notes.
+- Display saved notes dynamically without reloading the webpage.
+- Display the newest notes first.
+- Implement server-side validation to reject empty notes.
+- Provide clear setup and execution instructions.
+
+## ✨ 3. Key Features
+
+- **Create Notes:** Write and save personal notes easily.
+- **View Notes:** Display all previously saved notes.
+- **Edit Notes:** Modify existing notes.
+- **Delete Notes:** Remove unwanted notes with confirmation.
+- **Live Search:** Find notes using keywords.
+- **Persistent Storage:** Keep notes saved even after restarting the server.
+- **Newest First:** Display the latest notes at the top.
+- **Input Validation:** Prevent empty notes from being saved.
+- **Responsive Interface:** Access the application on desktop and mobile devices.
+- **Instant Updates:** Display changes without refreshing the webpage.
+
+## 🛠️ 4. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Flask | Web framework and API development |
+| SQLite | Permanent database storage |
+| HTML5 | Webpage structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Fetch API and dynamic updates |
+| JSON | Frontend-backend data exchange |
+
+## 📂 5. Project Folder Structure
 
 ```text
 QuickNoteApp/
-├── public/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-├── database/
-│   ├── db.js
-│   └── quicknotes.db   (created automatically on startup)
-├── routes/
-│   └── notes.js
-├── server.js
-├── package.json
+│
+├── app.py
+├── requirements.txt
+├── README.md
 ├── .gitignore
-└── README.md
+│
+├── static/
+│   ├── index.html
+│   ├── app.js
+│   └── style.css
+│
+└── notes.db
 ```
 
-## Installation
+**Note:** The `notes.db` SQLite database is automatically created when the application starts for the first time.
 
-1. Clone or download the repository.
-2. Open a terminal in the `QuickNoteApp` folder.
-3. Install dependencies:
+## ⚙️ 6. Installation and Setup
+
+### Prerequisites
+
+- Python 3.x
+- pip (Python package manager)
+- Antigravity IDE or any code editor
+- A modern web browser
+
+### Step 1: Clone the Repository
+
+Open your terminal and execute:
 
 ```bash
-npm install
+git clone https://github.com/Hariezwar/QuickNoteApp.git
 ```
 
-## How SQLite Storage Works
-
-When the server starts, `database/db.js` automatically:
-1. Ensures the `database/` folder exists.
-2. Creates/opens `database/quicknotes.db`.
-3. Creates the `notes` table (`id`, `title`, `content`, `created_at`, `updated_at`) if it does not already exist.
-
-All queries use prepared statements via `better-sqlite3`, so notes persist across server restarts and browser refreshes.
-
-## Running the Application
-
-Start the development server with automatic restarts:
+Navigate into the project directory:
 
 ```bash
-npm run dev
+cd QuickNoteApp
 ```
 
-Or run in standard mode:
+### Step 2: Install Dependencies
+
+Install the required Python packages:
 
 ```bash
-npm start
+pip install -r requirements.txt
 ```
 
-Then open your browser and visit:
+Alternatively:
 
-`http://localhost:3000`
+```bash
+pip install flask
+```
 
-## API Endpoints
+### Step 3: Run the Application
 
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `GET` | `/api/notes` | Retrieve all notes (supports `?search=keyword`) |
-| `GET` | `/api/notes/:id` | Retrieve a single note by ID |
-| `POST` | `/api/notes` | Create a new note (`{ title, content }`) |
-| `PUT` | `/api/notes/:id` | Update an existing note (`{ title, content }`) |
-| `DELETE` | `/api/notes/:id` | Delete a note by ID |
+Start the Flask development server:
 
-## Screenshots
+```bash
+python app.py
+```
 
-*(Add screenshots of your running QuickNoteApp dashboard here before submitting.)*
+### Step 4: Open the Application
 
-## GitHub Upload Instructions
+Open your browser and visit:
 
-1. Initialize Git in `QuickNoteApp`:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: QuickNoteApp"
-   ```
-2. Create a new repository on GitHub (do not initialize it with a README).
-3. Link your local folder to GitHub and push:
-   ```bash
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/QuickNoteApp.git
-   git push -u origin main
-   ```
-4. Copy the repository URL from your browser's address bar for your internship submission.
+```text
+http://127.0.0.1:5000
+```
+
+The QuickNote application will now be available.
+
+## 🗄️ 7. Database Design
+
+The application uses SQLite, a lightweight relational database that stores information locally in a single database file.
+
+**Database Name:** `notes.db`
+
+**Table Name:** `notes`
+
+| Column | Data Type | Description |
+|---|---|---|
+| id | INTEGER | Primary key |
+| text | TEXT | Stores the note content |
+| created_at | TEXT | Stores the creation date and time |
+
+### Database Operations
+
+- Creates the database automatically when the application starts.
+- Creates the notes table if it does not already exist.
+- Uses parameterized SQL queries.
+- Stores notes permanently.
+- Retrieves notes in descending order of creation time.
+
+## 🔗 8. API Documentation
+
+The application uses Flask API routes to communicate between the frontend and backend.
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/notes` | Retrieves all saved notes |
+| POST | `/notes` | Saves a new note |
+| PUT | `/notes/<id>` | Updates an existing note |
+| DELETE | `/notes/<id>` | Deletes a note |
+
+### POST – Save a Note
+
+**Endpoint:** `/notes`
+
+**Request Body:**
+
+```json
+{
+  "text": "Complete my internship project"
+}
+```
+
+**Successful Response:**
+
+```json
+{
+  "id": 1,
+  "text": "Complete my internship project",
+  "created_at": "2026-12-12 10:30:00"
+}
+```
+
+**HTTP Status:** `201 Created`
+
+### GET – Retrieve Notes
+
+**Endpoint:** `/notes`
+
+Returns all saved notes in JSON format, with the newest notes displayed first.
+
+**HTTP Status:** `200 OK`
+
+### Empty Note Validation
+
+If the user attempts to save an empty note, the backend rejects the request.
+
+**Example Response:**
+
+```json
+{
+  "error": "Write something before saving."
+}
+```
+
+**HTTP Status:** `400 Bad Request`
+
+The backend performs this validation independently of browser-side validation.
+
+## 🔄 9. Application Workflow
+
+1. The user opens the QuickNote application.
+2. The user enters a note in the text area.
+3. The user clicks the Save Note button.
+4. JavaScript sends a POST request using the Fetch API.
+5. The Flask backend validates the submitted note.
+6. The note is stored in the SQLite database.
+7. The frontend retrieves the updated notes using a GET request.
+8. The saved note appears on the same webpage without a page reload.
+
+## 🧪 10. Testing and Validation
+
+The following checks should be performed before submission:
+
+| Test Case | Expected Result |
+|---|---|
+| Save a valid note | Note saved successfully |
+| Retrieve saved notes | Notes displayed correctly |
+| Submit an empty note | HTTP 400 response |
+| Refresh the browser | Previously saved notes remain |
+| Restart the server | Previously saved notes remain |
+| Search for a note | Matching notes displayed |
+| Edit a note | Updated content displayed |
+| Delete a note | Selected note removed |
+
+If the official `check_notes.py` checker is supplied separately, run:
+
+```bash
+python check_notes.py
+```
+
+After restarting the server, run:
+
+```bash
+python check_notes.py --after-restart
+```
+
+## 📸 11. Application Screenshots
+
+Add screenshots of your completed application here.
+
+**Screenshot 1 – Application Homepage**
+
+[<img width="1920" height="1080" alt="Screenshot 2026-12-12 115704" src="https://github.com/user-attachments/assets/29a92df7-8ed0-48b3-9b1c-0d2be1fda20d" />]
+
+**Screenshot 2 – Saving a Note**
+
+[<img width="1920" height="1080" alt="Screenshot 2026-12-12 115752" src="https://github.com/user-attachments/assets/a6e996e3-c105-4f05-8f03-f4a9fbd17cdf" />]
+
+**Screenshot 3 – Edit Existing Note**
+
+[<img width="1920" height="1080" alt="Screenshot 2026-12-12 115856" src="https://github.com/user-attachments/assets/cb2c311d-0070-41d2-94eb-9969fb3abca9" />]
+
+**Screenshot 4 – Updating Note**
+
+[<img width="1920" height="1080" alt="Screenshot 2026-12-12 115914" src="https://github.com/user-attachments/assets/ac073196-a9b3-4abb-984d-0722eedaa66b" />]
+
+**Screenshot 5 – Deleting Note**
+
+[<img width="1920" height="1080" alt="Screenshot 2026-12-12 115936" src="https://github.com/user-attachments/assets/e218ebc9-9247-45d6-a49c-868ed0e113e5" />
+]
+
+## 🚀 12. Future Enhancements
+
+- User authentication and personal accounts.
+- Note categories and tags.
+- Pinning important notes.
+- Dark mode.
+- Export notes as PDF.
+- Cloud synchronization.
+
+## 🎓 13. Internship Information
+
+| Details | Information |
+|---|---|
+| Organization | VirtualWorks |
+| Internship | Full Stack Development |
+| Task Number | Task 1 |
+| Project Title | Quick Note Application |
+| Backend | Python Flask |
+| Database | SQLite |
+| Project Type | Full Stack Web Development |
+
+## 🏁 14. Conclusion
+
+The QuickNote Application demonstrates the development of a simple full-stack web application using Python Flask and SQLite.
+
+It provides practical experience in backend development, REST API implementation, database operations, JSON communication, and dynamic frontend updates.
+
+The project fulfills the core objectives of the VirtualWorks Full Stack Development Internship – Task 1 by providing a functional note-taking application with permanent storage and server-side validation.
+
+---
+
+**Developed with dedication as part of the VirtualWorks Full Stack Development Internship.**
+
+*QuickNote – Your thoughts, always within reach.*
