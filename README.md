@@ -252,24 +252,23 @@ Add screenshots of your completed application here.
 
 **Screenshot 1 – Application Homepage**
 
-[<img width="1920" height="1080" alt="Screenshot 2026-12-12 115704" src="https://github.com/user-attachments/assets/29a92df7-8ed0-48b3-9b1c-0d2be1fda20d" />]
+<img width="1920" height="1080" alt="Screenshot 2026-12-12 115704" src="https://github.com/user-attachments/assets/29a92df7-8ed0-48b3-9b1c-0d2be1fda20d" />
 
 **Screenshot 2 – Saving a Note**
 
-[<img width="1920" height="1080" alt="Screenshot 2026-12-12 115752" src="https://github.com/user-attachments/assets/a6e996e3-c105-4f05-8f03-f4a9fbd17cdf" />]
+<img width="1920" height="1080" alt="Screenshot 2026-12-12 115752" src="https://github.com/user-attachments/assets/a6e996e3-c105-4f05-8f03-f4a9fbd17cdf" />
 
 **Screenshot 3 – Edit Existing Note**
 
-[<img width="1920" height="1080" alt="Screenshot 2026-12-12 115856" src="https://github.com/user-attachments/assets/cb2c311d-0070-41d2-94eb-9969fb3abca9" />]
+<img width="1920" height="1080" alt="Screenshot 2026-12-12 115856" src="https://github.com/user-attachments/assets/cb2c311d-0070-41d2-94eb-9969fb3abca9" />
 
 **Screenshot 4 – Updating Note**
 
-[<img width="1920" height="1080" alt="Screenshot 2026-12-12 115914" src="https://github.com/user-attachments/assets/ac073196-a9b3-4abb-984d-0722eedaa66b" />]
+<img width="1920" height="1080" alt="Screenshot 2026-12-12 115914" src="https://github.com/user-attachments/assets/ac073196-a9b3-4abb-984d-0722eedaa66b" />
 
 **Screenshot 5 – Deleting Note**
 
-[<img width="1920" height="1080" alt="Screenshot 2026-12-12 115936" src="https://github.com/user-attachments/assets/e218ebc9-9247-45d6-a49c-868ed0e113e5" />
-]
+<img width="1920" height="1080" alt="Screenshot 2026-12-12 115936" src="https://github.com/user-attachments/assets/e218ebc9-9247-45d6-a49c-868ed0e113e5" />
 
 ## 🚀 12. Future Enhancements
 
