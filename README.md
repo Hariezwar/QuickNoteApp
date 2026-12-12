@@ -248,7 +248,6 @@ python check_notes.py --after-restart
 
 ## 📸 11. Application Screenshots
 
----
 
 **Screenshot 1 – Application Homepage**
 
